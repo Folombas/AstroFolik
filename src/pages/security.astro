@@ -1,29 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
+import SecurityChecklist from '../components/SecurityChecklist.vue';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Безопасность">
-    <h1 style="color: var(--primary-color); margin-bottom: 8px;">🛡️ Информационная безопасность</h1>
-    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Твои сбережения начинаются с пароля от банковского приложения.</p>
+    <h1 class="text-[var(--primary-color)] text-3xl font-bold mb-2">🛡️ Информационная безопасность</h1>
+    <p class="text-[var(--text-muted)] text-lg mb-8">Твои сбережения начинаются с пароля от банковского приложения.</p>
 
-    <h2>🔑 Пароли: первая линия обороны</h2>
-    <p style="color: var(--text-muted);">Использовать один пароль на всех сайтах — значит подписать себе приговор.</p>
-    
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">🎣 Фишинг и мошенники</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Мошенники не взламывают банк, они взламывают вас. Звонки «из службы безопасности», фейковые СМС о блокировке карты — это социальная инженерия. Ваша цель — заставить вас самим перевести деньги.
+    </p>
+
     <Callout type="danger" title="Важно">
-        Настоящий сотрудник банка НИКОГДА не спросит код из СМС, пароль от личного кабинета или CVV-код.
+        Настоящий сотрудник банка НИКОГДА не спросит код из СМС, пароль от личного кабинета или CVV-код с обратной стороны карты.
     </Callout>
 
-    <h2>🎣 Фишинг и социальная инженерия</h2>
-    <p style="color: var(--text-muted);">Мошенники не взламывают банк, они взламывают вас. Звонки «из службы безопасности» и фейковые СМС — их главное оружие.</p>
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">✅ Проверь себя</h2>
+    
+    <!-- Интерактивный Vue-компонент -->
+    <SecurityChecklist client:load />
 
-    <Callout type="warning" title="Правило 2FA">
-        Используйте приложения-аутентификаторы (Google Authenticator, Яндекс.Ключ), а не СМС-коды. СМС можно перехватить.
-    </Callout>
-
-    <a href={base} style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
+    <a href={base} class="inline-block mt-6 text-[var(--primary-color)] no-underline font-semibold hover:underline">← Вернуться на главную</a>
 </Layout>
-
-<style>
-    h2 { margin-top: 2rem; }
-</style>
