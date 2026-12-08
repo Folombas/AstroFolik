@@ -1,9 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SavingsCalculator from '../components/SavingsCalculator.vue';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Накопления">
-    <h1 style="color: #D0BCFF;">🏦 Накопления</h1>
-    <p style="color: #CAC4D0; font-size: 1.2rem;">Контент для раздела "Накопления" находится в разработке.</p>
-    <a href={base} style="color: #D0BCFF; text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
+    <h1 style="color: var(--primary-color);">🏦 Накопления</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem;">Узнайте, сколько можно сэкономить, отказавшись от ежедневных мелких трат.</p>
+    
+    <!-- client:load означает "загрузить и активировать в браузере" -->
+    <SavingsCalculator client:load />
+    
+    <a href={base} style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
 </Layout>
