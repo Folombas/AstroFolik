@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
+import Hero from '../components/Hero.astro';
 
 const base = import.meta.env.BASE_URL;
 
@@ -13,10 +14,13 @@ const topics = [
 ---
 
 <Layout title="Главная">
-    <section class="hero">
-        <h1>Добро пожаловать в AstroFolik</h1>
-        <p>Учимся управлять деньгами спокойно. Теперь на Astro!</p>
-    </section>
+    <!-- Теперь вместо <section> используем наш компонент -->
+    <Hero 
+        title="Добро пожаловать в AstroFolik" 
+        subtitle="Учимся управлять деньгами спокойно. Теперь на Astro!"
+        ctaText="Начать обучение"
+        ctaLink={`${base}budget`}
+    />
 
     <div class="grid">
         {topics.map((topic) => (
@@ -31,10 +35,6 @@ const topics = [
 </Layout>
 
 <style>
-    .hero { text-align: center; padding: 3rem 0; }
-    .hero h1 { font-size: 3rem; margin-bottom: 1rem; color: #D0BCFF; }
-    .hero p { font-size: 1.25rem; color: #CAC4D0; }
-    
     .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
