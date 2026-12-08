@@ -1,0 +1,37 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    href: string;
+    icon: string;
+}
+
+const { title, description, href, icon } = Astro.props;
+---
+
+<a href={href} class="astro-card">
+    <div class="icon">{icon}</div>
+    <h2>{title}</h2>
+    <p>{description}</p>
+</a>
+
+<style>
+    .astro-card {
+        display: block;
+        background: #211F26;
+        border: 1px solid #49454F;
+        border-radius: 16px;
+        padding: 24px;
+        text-decoration: none;
+        color: #E6E0E9;
+        transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .astro-card:hover {
+        transform: translateY(-4px);
+        background: #2B2930;
+        border-color: #D0BCFF;
+    }
+    .icon { font-size: 2rem; margin-bottom: 12px; }
+    h2 { margin: 0 0 8px 0; color: #D0BCFF; font-size: 1.25rem; }
+    p { margin: 0; color: #CAC4D0; font-size: 0.95rem; line-height: 1.5; }
+</style>
