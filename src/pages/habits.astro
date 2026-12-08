@@ -1,9 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HabitsChecklist from '../components/HabitsChecklist.vue';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Привычки">
-    <h1 style="color: #D0BCFF;">☕ Привычки</h1>
-    <p style="color: #CAC4D0; font-size: 1.2rem;">Контент для раздела "Привычки" находится в разработке.</p>
-    <a href={base} style="color: #D0BCFF; text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
+    <h1 class="text-[var(--primary-color)] text-3xl font-bold mb-2">☕ Привычки экономии</h1>
+    <p class="text-[var(--text-muted)] text-lg mb-8">Тихие победы над импульсивными тратами.</p>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Термос против дорогих кофеен</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Средний чек за большой стакан рафа с сиропом — 400–500 рублей. Если брать это 3 раза в неделю, выходит около 6 000 рублей в месяц. Покупка термоса окупается за две недели.
+    </p>
+
+    <!-- Подключаем интерактивный Vue-компонент -->
+    <HabitsChecklist client:load />
+
+    <a href={base} class="inline-block mt-6 text-[var(--primary-color)] no-underline font-semibold hover:underline">← Вернуться на главную</a>
 </Layout>
