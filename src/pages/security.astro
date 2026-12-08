@@ -1,9 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Callout from '../components/Callout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Безопасность">
-    <h1 style="color: #D0BCFF;">🛡️ Безопасность</h1>
-    <p style="color: #CAC4D0; font-size: 1.2rem;">Контент для раздела "Безопасность" находится в разработке.</p>
-    <a href={base} style="color: #D0BCFF; text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
+    <h1 style="color: var(--primary-color); margin-bottom: 8px;">🛡️ Информационная безопасность</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Твои сбережения начинаются с пароля от банковского приложения.</p>
+
+    <h2>🔑 Пароли: первая линия обороны</h2>
+    <p style="color: var(--text-muted);">Использовать один пароль на всех сайтах — значит подписать себе приговор.</p>
+    
+    <Callout type="danger" title="Важно">
+        Настоящий сотрудник банка НИКОГДА не спросит код из СМС, пароль от личного кабинета или CVV-код.
+    </Callout>
+
+    <h2>🎣 Фишинг и социальная инженерия</h2>
+    <p style="color: var(--text-muted);">Мошенники не взламывают банк, они взламывают вас. Звонки «из службы безопасности» и фейковые СМС — их главное оружие.</p>
+
+    <Callout type="warning" title="Правило 2FA">
+        Используйте приложения-аутентификаторы (Google Authenticator, Яндекс.Ключ), а не СМС-коды. СМС можно перехватить.
+    </Callout>
+
+    <a href={base} style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
 </Layout>
+
+<style>
+    h2 { margin-top: 2rem; }
+</style>
