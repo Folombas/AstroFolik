@@ -17,7 +17,6 @@ const base = import.meta.env.BASE_URL;
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="stylesheet" href="/src/styles/global.css" />
     
-    <!-- Скрипт is:inline сработает ДО отрисовки страницы, убирая вспышку -->
     <script is:inline>
         const savedTheme = localStorage.getItem('theme');
         const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -25,15 +24,16 @@ const base = import.meta.env.BASE_URL;
     </script>
 </head>
 <body>
-    <!-- Подключаем наш новый компонент -->
-    <ThemeToggle />
-
     <header class="site-header">
         <div class="logo">FinFocus Astro</div>
-        <nav>
-            <a href={base}>Главная</a>
-            <a href={`${base}about`}>О проекте</a>
-        </nav>
+        
+        <div class="header-right">
+            <nav>
+                <a href={base}>Главная</a>
+                <a href={`${base}about`}>О проекте</a>
+            </nav>
+            <ThemeToggle />
+        </div>
     </header>
 
     <main class="container">
@@ -51,14 +51,40 @@ const base = import.meta.env.BASE_URL;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 1.5rem 2rem;
+        padding: 1rem 2rem;
         background-color: var(--surface-color);
         border-bottom: 1px solid var(--border-color);
         transition: background-color 0.3s, border-color 0.3s;
     }
-    .logo { font-weight: bold; font-size: 1.5rem; color: var(--primary-color); }
-    nav a { color: var(--text-color); text-decoration: none; margin-left: 1.5rem; transition: color 0.2s; }
+    .logo { 
+        font-weight: 700; 
+        font-size: 1.5rem; 
+        color: var(--primary-color); 
+        letter-spacing: -0.02em;
+    }
+    
+    /* Выравниваем навигацию и кнопку в один ряд */
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+    
+    nav a { 
+        color: var(--text-color); 
+        text-decoration: none; 
+        margin-left: 1.5rem; 
+        font-weight: 500;
+        transition: color 0.2s; 
+    }
     nav a:hover { color: var(--primary-color); }
+    
     .container { max-width: 1000px; margin: 0 auto; padding: 2rem; width: 100%; }
     .site-footer { text-align: center; padding: 2rem; color: var(--text-muted); border-top: 1px solid var(--border-color); margin-top: 4rem; }
+
+    @media (max-width: 600px) {
+        .site-header { flex-direction: column; gap: 1rem; }
+        .header-right { flex-direction: row; width: 100%; justify-content: space-between; }
+        nav a { margin-left: 0; margin-right: 1rem; }
+    }
 </style>
