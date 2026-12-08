@@ -1,12 +1,33 @@
-:root {
-    --m3-bg: #141218;
-    --m3-on-bg: #E6E0E9;
+/* ==========================================================================
+   Material Design 3 - Global Themes
+   ========================================================================== */
+:root, [data-theme="dark"] {
+    --bg-color: #141218;
+    --surface-color: #1D1B20;
+    --text-color: #E6E0E9;
+    --text-muted: #CAC4D0;
+    --primary-color: #D0BCFF;
+    --primary-text: #381E72;
+    --border-color: #49454F;
 }
+
+[data-theme="light"] {
+    --bg-color: #FEF7FF;
+    --surface-color: #F3EDF7;
+    --text-color: #1D1B20;
+    --text-muted: #49454F;
+    --primary-color: #6750A4;
+    --primary-text: #FFFFFF;
+    --border-color: #CAC4D0;
+}
+
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     font-family: system-ui, -apple-system, sans-serif;
-    background-color: var(--m3-bg);
-    color: var(--m3-on-bg);
+    background-color: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
