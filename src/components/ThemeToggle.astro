@@ -1,0 +1,54 @@
+<!-- HTML-структура компонента -->
+<button id="theme-toggle" class="theme-btn" aria-label="Сменить тему">🌙</button>
+
+<style>
+    /* Стили применяются ТОЛЬКО к этой кнопке */
+    .theme-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: var(--surface-color);
+        color: var(--text-color);
+        border: 2px solid var(--border-color);
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 9999;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: transform 0.2s, background-color 0.3s;
+    }
+    .theme-btn:hover {
+        transform: scale(1.1);
+    }
+</style>
+
+<script>
+    // Скрипт выполняется только на клиенте (в браузере)
+    const themeBtn = document.getElementById('theme-toggle') as HTMLButtonElement;
+    const htmlEl = document.documentElement;
+
+    function updateIcon() {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        if (themeBtn) themeBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    // Ставим правильную иконку при загрузке
+    updateIcon();
+
+    // Обработчик клика
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = htmlEl.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlEl.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon();
+        });
+    }
+</script>
