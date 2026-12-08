@@ -1,0 +1,56 @@
+---
+// Этот код выполняется на сервере (во время сборки)
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} | AstroFolik</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="logo">FinFocus Astro</div>
+        <nav>
+            <a href="/AstroFolik/">Главная</a>
+            <a href="/AstroFolik/about">О проекте</a>
+        </nav>
+    </header>
+
+    <!-- Здесь будет отображаться контент конкретной страницы -->
+    <main class="container">
+        <slot />
+    </main>
+
+    <!-- Подвал -->
+    <footer class="site-footer">
+        <p>&copy; {new Date().getFullYear()} AstroFolik. Все права защищены.</p>
+    </footer>
+</body>
+</html>
+
+<style>
+    /* Стили внутри Layout применяются только к этому компоненту */
+    .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        background-color: #1D1B20;
+        border-bottom: 1px solid #49454F;
+    }
+    .logo { font-weight: bold; font-size: 1.5rem; color: #D0BCFF; }
+    nav a { color: #E6E0E9; text-decoration: none; margin-left: 1.5rem; }
+    nav a:hover { color: #D0BCFF; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+    .site-footer { text-align: center; padding: 2rem; color: #938F99; border-top: 1px solid #49454F; margin-top: 4rem; }
+</style>
