@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="О проекте">
+    <h1 style="color: var(--primary-color);">О проекте AstroFolik</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem; margin-top: 1rem;">
+        Это демонстрационный проект, созданный для изучения современных веб-технологий.
+    </p>
+    
+    <div style="margin-top: 2rem; padding: 24px; background: var(--surface-color); border-radius: 16px; border: 1px solid var(--border-color);">
+        <h2 style="margin-top: 0;">Наш стек технологий:</h2>
+        <ul style="color: var(--text-color); line-height: 1.8;">
+            <li><strong>Astro:</strong> Фреймворк для создания контентных сайтов (Islands Architecture).</li>
+            <li><strong>Vue 3:</strong> Для интерактивных элементов (калькуляторы, ползунки).</li>
+            <li><strong>Material Design 3:</strong> Дизайн-система для цветов и форм.</li>
+            <li><strong>GitHub Pages:</strong> Бесплатный хостинг с автоматическим деплоем через Actions.</li>
+        </ul>
+    </div>
+
+    <a href={base} style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
+</Layout>
