@@ -1,0 +1,12 @@
+:root {
+    --m3-bg: #141218;
+    --m3-on-bg: #E6E0E9;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--m3-bg);
+    color: var(--m3-on-bg);
+    line-height: 1.6;
+}
