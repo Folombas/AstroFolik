@@ -1,16 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
+
 <Layout title="404 — Страница не найдена">
-    <div class="flex flex-col items-center justify-center text-center py-20">
-        <h1 class="text-8xl font-black text-[var(--primary-color)] m-0">404</h1>
-        <h2 class="text-2xl font-bold text-[var(--text-color)] mt-4 mb-2">Упс! Куда-то не туда завела дорога.</h2>
-        <p class="text-[var(--text-muted)] max-w-md mb-8">
-            Такой страницы не существует. Возможно, она была удалена или вы ошиблись в адресе.
+    <div class="min-h-[65vh] flex flex-col items-center justify-center text-center px-4 py-12">
+        
+        <!-- Плавающая иконка -->
+        <div class="text-8xl md:text-9xl mb-6 animate-float drop-shadow-2xl">
+            🧭
+        </div>
+
+        <!-- Градиентный текст 404 -->
+        <h1 class="text-8xl md:text-9xl font-black mb-4 tracking-tighter" 
+            style="background: linear-gradient(135deg, var(--primary-color), #ff8a65); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            404
+        </h1>
+
+        <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-color)] mb-4">
+            Ой! Вы забрели не туда.
+        </h2>
+        
+        <p class="text-lg text-[var(--text-muted)] max-w-md mx-auto mb-10 leading-relaxed">
+            Такой страницы не существует. Возможно, она была удалена, или вы ошиблись в адресе. Давайте вернемся в безопасное место.
         </p>
-        <a href={base} class="inline-block px-8 py-3 bg-[var(--primary-color)] text-[var(--primary-text)] rounded-full font-bold no-underline transition-transform hover:scale-105">
-            Вернуться на главную
-        </a>
+
+        <!-- Кнопки действий -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+            <a href={base} class="px-8 py-3.5 bg-[var(--primary-color)] text-[var(--primary-text)] rounded-full font-bold no-underline hover:scale-105 transition-transform shadow-lg shadow-[var(--primary-color)]/20 flex items-center justify-center gap-2">
+                <span>🏠</span> Вернуться на главную
+            </a>
+            <a href={`${base}articles`} class="px-8 py-3.5 bg-[var(--surface-color)] text-[var(--text-color)] border border-[var(--border-color)] rounded-full font-bold no-underline hover:border-[var(--primary-color)] transition-colors flex items-center justify-center gap-2">
+                <span>📚</span> Читать статьи
+            </a>
+        </div>
     </div>
 </Layout>
