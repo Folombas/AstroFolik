@@ -2,25 +2,34 @@
 import Layout from '../layouts/Layout.astro';
 import Callout from '../components/Callout.astro';
 import SecurityChecklist from '../components/SecurityChecklist.vue';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <Layout title="Безопасность">
-    <h1 class="text-[var(--primary-color)] text-3xl font-bold mb-2">🛡️ Информационная безопасность</h1>
+    <h1 class="text-[var(--primary-color)] text-4xl font-black mb-2">🛡️ Информационная безопасность</h1>
     <p class="text-[var(--text-muted)] text-lg mb-8">Твои сбережения начинаются с пароля от банковского приложения.</p>
 
-    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">🎣 Фишинг и мошенники</h2>
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">🎣 Как работают фишеры?</h2>
     <p class="text-[var(--text-muted)] mb-4">
-        Мошенники не взламывают банк, они взламывают вас. Звонки «из службы безопасности», фейковые СМС о блокировке карты — это социальная инженерия. Ваша цель — заставить вас самим перевести деньги.
+        Мошенники не взламывают банк, они взламывают вас. Схема проста: вам звонит «сотрудник службы безопасности» и взволнованным голосом сообщает, что по вашей карте проходит подозрительный перевод.
+    </p>
+    <p class="text-[var(--text-muted)] mb-4">
+        Чтобы «отменить операцию», вас просят продиктовать код из СМС. В этот момент мошенник как раз переводит ваши деньги, а код из СМС служит подтверждением для банка.
     </p>
 
-    <Callout type="danger" title="Важно">
-        Настоящий сотрудник банка НИКОГДА не спросит код из СМС, пароль от личного кабинета или CVV-код с обратной стороны карты.
+    <Callout type="danger" title="Золотое правило">
+        Настоящий сотрудник банка НИКОГДА не спросит код из СМС, пароль от личного кабинета или CVV-код. Если спрашивают — это мошенники. Бросайте трубку.
     </Callout>
 
-    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">✅ Проверь себя</h2>
-    
-    <!-- Интерактивный Vue-компонент -->
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">📶 Публичный Wi-Fi</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Бесплатный интернет в кафе и аэропортах — это не только удобно, но и опасно. Злоумышленники могут создавать фейковые точки доступа с названиями вроде `Free_WiFi_Cafe` и перехватывать ваш трафик.
+    </p>
+    <Callout type="warning" title="Совет">
+        Никогда не заходите в банковские приложения через открытый Wi-Fi. Используйте мобильный интернет (4G/5G) для финансовых операций.
+    </Callout>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">✅ Проверь свою цифровую броню</h2>
     <SecurityChecklist client:load />
 
-    <a href={base} class="inline-block mt-6 text-[var(--primary-color)] no-underline font-semibold hover:underline">← Вернуться на главную</a>
+    <a href={base} class="inline-block mt-8 text-[var(--primary-color)] font-semibold hover:underline">← Вернуться на главную</a>
 </Layout>
