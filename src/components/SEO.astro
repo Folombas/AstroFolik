@@ -1,0 +1,16 @@
+---
+interface Props {
+    title: string;
+    description?: string;
+}
+const { 
+    title, 
+    description = "Учимся управлять деньгами спокойно. Теперь на Astro!" 
+} = Astro.props;
+---
+
+<title>{title} | AstroFolik</title>
+<meta name="description" content={description} />
+<meta property="og:title" content={`${title} | AstroFolik`} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
