@@ -1,19 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Callout from '../components/Callout.astro';
 import HabitsChecklist from '../components/HabitsChecklist.vue';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <Layout title="Привычки">
-    <h1 class="text-[var(--primary-color)] text-3xl font-bold mb-2">☕ Привычки экономии</h1>
-    <p class="text-[var(--text-muted)] text-lg mb-8">Тихие победы над импульсивными тратами.</p>
+    <h1 class="text-[var(--primary-color)] text-4xl font-black mb-2">☕ Привычки экономии</h1>
+    <p class="text-[var(--text-muted)] text-lg mb-8">Тихие победы над импульсивными тратами. Без дорогих шейков и шокоболов.</p>
 
     <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Термос против дорогих кофеен</h2>
     <p class="text-[var(--text-muted)] mb-4">
-        Средний чек за большой стакан рафа с сиропом — 400–500 рублей. Если брать это 3 раза в неделю, выходит около 6 000 рублей в месяц. Покупка термоса окупается за две недели.
+        Давай посчитаем на пальцах. Средний чек за большой стакан рафа на кокосовом молоке с солёной карамелью — это 400–500 рублей. Если брать это 3 раза в неделю, выходит около 6 000 рублей в месяц.
+    </p>
+    <p class="text-[var(--text-muted)] mb-4">
+        Покупка хорошего термоса окупается за две недели. А растворимый кофе, заварной или цикорий, который ты берёшь с собой — это ещё и контроль над составом напитка. Никаких очередей за «авторским» сиропом.
     </p>
 
-    <!-- Подключаем интерактивный Vue-компонент -->
+    <Callout type="info" title="Совет">
+        Купи хороший термос с вакуумной колбой. Он держит температуру до 12 часов, в отличие от картонного стаканчика.
+    </Callout>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Правило 24 часов</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Положи понравившуюся вещь в корзину интернет-магазина и закрой вкладку. Вернись к ней через сутки. В 50% случаев желание исчезает, а ты сохраняешь деньги.
+    </p>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Твой трекер привычек</h2>
     <HabitsChecklist client:load />
 
-    <a href={base} class="inline-block mt-6 text-[var(--primary-color)] no-underline font-semibold hover:underline">← Вернуться на главную</a>
+    <a href={base} class="inline-block mt-8 text-[var(--primary-color)] font-semibold hover:underline">← Вернуться на главную</a>
 </Layout>
