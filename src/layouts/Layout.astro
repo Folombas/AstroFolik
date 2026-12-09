@@ -44,3 +44,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 <style>
     .container { max-width: 1000px; margin: 0 auto; padding: 2rem; width: 100%; }
 </style>
+<style is:global>
+    /* Включаем предзагрузку страниц при наведении */
+    @media (prefers-reduced-motion: no-preference) {
+        /* Astro prefetch по умолчанию работает, но мы можем добавить плавный индикатор загрузки */
+        .astro-loading-indicator {
+            background-color: var(--primary-color);
+        }
+    }
+</style>
