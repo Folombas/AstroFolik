@@ -1,14 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SavingsCalculator from '../components/SavingsCalculator.vue';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <Layout title="Накопления">
-    <h1 style="color: var(--primary-color);">🏦 Накопления</h1>
-    <p style="color: var(--text-muted); font-size: 1.2rem;">Узнайте, сколько можно сэкономить, отказавшись от ежедневных мелких трат.</p>
-    
-    <!-- client:load означает "загрузить и активировать в браузере" -->
+    <h1 class="text-[var(--primary-color)] text-4xl font-black mb-2">🏦 Как копить</h1>
+    <p class="text-[var(--text-muted)] text-lg mb-8">Даже 500 рублей в неделю — это начало большого пути к финансовой свободе.</p>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Зачем нужна подушка безопасности?</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Это ваш финансовый бронежилет. Сумма, которая позволит прожить 3–6 месяцев в случае потери работы или внезапной крупной траты. Без неё любая проблема (сломался телефон, заболел зуб) загоняет вас в кредитную кабалу.
+    </p>
+
+    <div class="bg-[var(--surface-color)] border border-[var(--border-color)] rounded-2xl p-6 my-6">
+        <h3 class="font-bold text-lg mb-2 text-[var(--text-color)]">Где хранить накопления?</h3>
+        <ul class="list-disc pl-5 text-[var(--text-muted)] space-y-2">
+            <li><strong>Накопительный счёт в банке:</strong> Идеально. Проценты капают, можно снять в любой момент.</li>
+            <li><strong>Наличные дома:</strong> Плохо. Инфляция съедает, да и соблазн потратить велик.</li>
+            <li><strong>Акции и инвестиции:</strong> Опасно для подушки. Деньги должны быть доступны мгновенно без потерь.</li>
+        </ul>
+    </div>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Посчитаем экономию?</h2>
+    <p class="text-[var(--text-muted)] mb-4">Двигай ползунок, чтобы узнать, сколько можно накопить за год, если отказаться от ежедневных мелких трат (например, от кофе с собой).</p>
+
     <SavingsCalculator client:load />
-    
-    <a href={base} style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-top: 20px;">← Вернуться на главную</a>
+
+    <a href={base} class="inline-block mt-8 text-[var(--primary-color)] font-semibold hover:underline">← Вернуться на главную</a>
 </Layout>
