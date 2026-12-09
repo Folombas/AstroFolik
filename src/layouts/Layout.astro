@@ -32,8 +32,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <!-- transition:persist сохраняет шапку в DOM, чтобы она не мигала -->
     <Header transition:persist />
     
-    <!-- transition:animate="fade" включает плавное появление для страниц -->
-    <main class="container" transition:animate="fade">
+    <!-- transition:animate="slide" включает плавное появление для страниц -->
+    <main class="container" transition:animate="slide">
         <slot />
     </main>
     
