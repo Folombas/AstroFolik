@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Callout from '../components/Callout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Скидки">
+    <h1 class="text-[var(--primary-color)] text-3xl font-bold mb-2">🏷️ Скидки и акции</h1>
+    <p class="text-[var(--text-muted)] text-lg mb-8">Как покупать то же самое, но дешевле.</p>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Кэшбэк: возвращаем свои деньги</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Кэшбэк — это не инвестиции, это просто возврат части потраченных денег. Выбирай карты с процентом на супермаркеты и аптеки.
+    </p>
+
+    <Callout type="info" title="Совет FinFocus">
+        Не гонитесь за кэшбэком в 10% на то, что вы и так не покупаете. Лучше получать 1-2% на базовые категории, но регулярно.
+    </Callout>
+
+    <h2 class="text-2xl font-bold text-[var(--text-color)] mt-8 mb-4">Правило 24 часов</h2>
+    <p class="text-[var(--text-muted)] mb-4">
+        Положи понравившуюся вещь в корзину интернет-магазина и закрой вкладку. Вернись к ней через сутки. Часто желание исчезает, а ты сохраняешь деньги.
+    </p>
+
+    <a href={base} class="inline-block mt-6 text-[var(--primary-color)] no-underline font-semibold hover:underline">← Вернуться на главную</a>
+</Layout>
