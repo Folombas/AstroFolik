@@ -33,7 +33,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         document.documentElement.setAttribute('data-theme', savedTheme || (systemDark ? 'dark' : 'light'));
     </script>
 </head>
-<body style="font-family: 'Inter', sans-serif;">
+<body>
     <Header transition:persist />
     <main class="container" transition:animate="slide">
         <slot />
@@ -42,15 +42,6 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 </body>
 </html>
 
-<style is:global>
-    body { 
-        font-family: 'Inter', system-ui, sans-serif !important; 
-        font-size: 1.15rem !important; 
-        line-height: 1.7; 
-    }
-    h1, h2, h3, h4, .logo { 
-        font-family: 'Manrope', system-ui, sans-serif !important; 
-        font-weight: 800 !important; 
-    }
+<style>
     .container { max-width: 1000px; margin: 0 auto; padding: 2rem; width: 100%; }
 </style>
