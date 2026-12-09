@@ -11,6 +11,13 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
             <a href={`${base}simulator/`}>Тренажёр</a>
             <a href={`${base}about/`}>О проекте</a>
         </nav>
+        <!-- Кнопка поиска -->
+        <a href={`${base}search/`} class="search-btn" aria-label="Поиск">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </a>
         <ThemeToggle client:load />
     </div>
 </header>
@@ -18,13 +25,21 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 <style>
     .site-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--surface-color); border-bottom: 1px solid var(--border-color); transition: background-color 0.3s, border-color 0.3s; }
     .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary-color); letter-spacing: -0.02em; }
-    .header-right { display: flex; align-items: center; gap: 24px; }
-    nav a { color: var(--text-color); text-decoration: none; margin-left: 1.5rem; font-weight: 500; transition: color 0.2s; font-size: 1rem; }
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    nav a { color: var(--text-color); text-decoration: none; font-weight: 500; transition: color 0.2s; font-size: 1rem; }
     nav a:hover { color: var(--primary-color); }
+    
+    .search-btn { 
+        display: flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%;
+        color: var(--text-color); text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
+    }
+    .search-btn:hover { background-color: var(--border-color); color: var(--primary-color); }
+
     @media (max-width: 768px) {
         .site-header { flex-direction: column; gap: 1rem; padding: 1rem; }
         .header-right { flex-direction: column; width: 100%; gap: 1rem; }
         nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-        nav a { margin-left: 0; }
     }
 </style>
