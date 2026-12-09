@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Психология покупок">
+    <article class="max-w-3xl mx-auto">
+        <a href={`${base}articles/`} class="text-[var(--primary-color)] no-underline text-sm hover:underline">← Все статьи</a>
+        <h1 class="text-4xl font-black mt-4 mb-2">Психология импульсивных покупок</h1>
+        <div class="text-sm text-[var(--text-muted)] font-mono mb-8">12.12.2026 • Alex Folombas</div>
+        
+        <p class="mb-4">Каждый из нас хоть раз возвращался домой с абсолютно ненужной вещью, купленной на эмоциях. Маркетологи знают об этом больше, чем мы думаем.</p>
+        
+        <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">Как работает дофамин</h2>
+        <p class="mb-4">Когда мы видим скидку 70%, наш мозг выделяет дофамин — гормон предвкушения. Мы испытываем радость до покупки. В момент оплаты уровень дофамина падает, и мы понимаем, что купили очередную ненужную вещь.</p>
+        
+        <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">Как победить импульс</h2>
+        <p class="mb-4">Самое эффективное оружие — Правило 24 часов. Если вам захотелось купить что-то незапланированное, подождите сутки. За это время дофамин рассеется, и вы сможете оценить покупку трезво.</p>
+    </article>
+</Layout>

@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Статьи">
+    <h1 class="text-[var(--primary-color)] text-4xl font-black mb-8">📚 База знаний</h1>
+    
+    <div class="grid gap-6 md:grid-cols-2">
+        <a href={`${base}articles/how-to-save/`} class="spring-card block bg-[var(--surface-color)] border border-[var(--border-color)] rounded-2xl p-6 no-underline text-[var(--text-color)]">
+            <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-2">Как начать копить</h2>
+            <p class="text-[var(--text-muted)] mb-4">Пошаговый план для тех, кто живет от зарплаты до зарплаты.</p>
+            <div class="text-sm text-[var(--text-muted)] font-mono">09.12.2026 • Alex Folombas</div>
+        </a>
+
+        <a href={`${base}articles/impulse-buying/`} class="spring-card block bg-[var(--surface-color)] border border-[var(--border-color)] rounded-2xl p-6 no-underline text-[var(--text-color)]">
+            <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-2">Психология покупок</h2>
+            <p class="text-[var(--text-muted)] mb-4">Почему мы покупаем ненужные вещи и как удержать бюджет.</p>
+            <div class="text-sm text-[var(--text-muted)] font-mono">12.12.2026 • Alex Folombas</div>
+        </a>
+    </div>
+</Layout>

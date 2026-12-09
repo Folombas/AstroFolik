@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Как начать копить">
+    <article class="max-w-3xl mx-auto">
+        <a href={`${base}articles/`} class="text-[var(--primary-color)] no-underline text-sm hover:underline">← Все статьи</a>
+        <h1 class="text-4xl font-black mt-4 mb-2">Как начать копить, если кажется, что нечего</h1>
+        <div class="text-sm text-[var(--text-muted)] font-mono mb-8">09.12.2026 • Alex Folombas</div>
+        
+        <p class="mb-4">Копить деньги, когда зарплата уходит за первую неделю — это звучит как вызов. Но на самом деле, чтобы начать, не нужны миллионы. Нужна привычка.</p>
+        
+        <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">1. Начните с 1%</h2>
+        <p class="mb-4">Если вы зарабатываете 50 000 рублей, 1% — это 500 рублей. Отложите их сразу, как только получили зарплату. Не ждите, пока останутся «лишние» деньги.</p>
+        
+        <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">2. Спрячьте деньги с глаз долой</h2>
+        <p class="mb-4">Откройте накопительный счёт в банке и не привязывайте к нему карту. Перевод туда должен занимать пару минут, а вот обратный вывод — вызывать легкое чувство вины.</p>
+
+        <blockquote class="border-l-4 border-[var(--primary-color)] pl-4 italic text-[var(--text-muted)] my-6">
+            Это просто. Главное — начать.
+        </blockquote>
+    </article>
+</Layout>
