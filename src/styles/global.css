@@ -1,11 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap');
 @import "tailwindcss";
 
-@theme {
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-heading: 'Manrope', system-ui, sans-serif;
-}
-
 :root, [data-theme="dark"] {
     --bg-color: #141218;
     --surface-color: #1D1B20;
@@ -26,27 +21,22 @@
     --border-color: #CAC4D0;
 }
 
+/* Принудительно применяем шрифты и увеличиваем размер */
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    font-family: var(--font-sans);
-    font-size: 1.125rem; /* Увеличиваем базовый шрифт до 18px */
-    line-height: 1.7;    /* Делаем текст воздушным */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-size: 1.15rem; /* 18.4px */
+    line-height: 1.7;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, .logo {
-    font-family: var(--font-heading);
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif !important;
     letter-spacing: -0.02em;
     font-weight: 800;
 }
 
-/* Анимации */
-.spring-card { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.3s ease; }
-.spring-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); border-color: var(--primary-color); }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-.animate-float { animation: float 4s ease-in-out infinite; }
-::view-transition-old(root) { animation: slide-out 0.3s ease-in-out; }
-::view-transition-new(root) { animation: slide-in 0.3s ease-in-out; }
-@keyframes slide-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes slide-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
+p, li {
+    font-size: 1.15rem;
+}
