@@ -4,7 +4,7 @@ import Card from '../components/Card.astro';
 import Hero from '../components/Hero.astro';
 import TipOfTheDay from '../components/TipOfTheDay.vue';
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 
 const topics = [
     { title: "Статьи", description: "Полезные материалы и гайды в формате Markdown", href: `${base}articles`, icon: "📚" },
