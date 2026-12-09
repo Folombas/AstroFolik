@@ -1,7 +1,17 @@
 <footer class="site-footer">
-    <p>&copy; {new Date().getFullYear()} AstroFolik. Все права защищены.</p>
+    <p class="text-sm text-[var(--text-muted)] m-0">&copy; {new Date().getFullYear()} AstroFolik. Все права защищены.</p>
 </footer>
 
 <style>
-    .site-footer { text-align: center; padding: 2rem; color: var(--text-muted); border-top: 1px solid var(--border-color); margin-top: 4rem; }
+    .site-footer { 
+        text-align: center; 
+        padding: 1.5rem; /* Уменьшили отступы */
+        border-top: 1px solid var(--border-color); 
+        margin-top: 2rem; /* Убрали гигантский margin-top: 4rem */
+        background-color: var(--bg-color);
+    }
+    /* Переопределяем размер шрифта для подвала, чтобы он не был огромным */
+    .site-footer p {
+        font-size: 0.9rem !important;
+    }
 </style>
