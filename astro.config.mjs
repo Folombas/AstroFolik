@@ -1,19 +1,12 @@
 import { defineConfig } from 'astro/config';
-
 import vue from '@astrojs/vue';
-
 import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
 export default defineConfig({
-  // Твой базовый домен GitHub Pages
   site: 'https://folombas.github.io',
-
-  // Имя репозитория (папка, в которой будет лежать сайт)
   base: '/AstroFolik',
-
+  trailingSlash: 'ignore', // <-- Игнорируем слэш на конце (фиксит 404)
   integrations: [vue()],
-
   vite: {
     plugins: [tailwindcss()],
   },
