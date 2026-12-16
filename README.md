@@ -51,3 +51,8 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 ## ❄️ Сугробы и статьи
 - Сугробы снега по углам экрана (`.snowdrift::before/::after`), видны в обеих темах.
 - Новая статья: `src/pages/articles/newyear-shopping.astro` — новогодний шопинг без пустого кошелька.
+
+## 🎄 Ёлка в углу
+- В левом нижнем углу (над сугробом) добавлена новогодняя ёлка.
+- Изображение: `public/christmas-tree.svg` (Public Domain, OpenClipart).
+- Позиционирование: `.xmas-tree-corner` в `newyear.css`.
