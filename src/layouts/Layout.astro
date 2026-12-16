@@ -42,7 +42,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <slot />
     </main>
     <Footer transition:persist />
-<script src="/newyear.js" defer></script>
+<script src={`${base}newyear.js`} defer></script>
 </body>
 </html>
 
