@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Финансовый квиз">
+  <div class="max-w-2xl mx-auto py-10">
+    <h1 class="text-3xl font-black text-[var(--primary-color)] mb-4">🧠 Насколько ты финансово грамотен?</h1>
+    <p class="text-[var(--text-muted)] mb-8">5 вопросов — и ты узнаешь, что стоит подтянуть.</p>
+    <div id="quiz-root"></div>
+  </div>
+</Layout>
+<script src={`${base}quiz.js`}></script>
