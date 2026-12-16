@@ -41,3 +41,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## 🎄 Новогодняя тема
+- Гирлянда, снеговик и сугробы на всех страницах.
+- Кнопка `❄️` (справа сверху) включает/выключает снежинки.
+- Состояние снега хранится в `localStorage` (`astrofolik-snow`).
+- Навигация в шапке исправлена: ссылки больше не слипаются.
