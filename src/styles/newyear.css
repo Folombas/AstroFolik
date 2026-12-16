@@ -46,3 +46,47 @@
 .snow-toggle.on { border-color: var(--primary-color, #D0BCFF); box-shadow: 0 0 14px rgba(208,188,255,.5); }
 [data-theme="light"] .snowflake { color: #6ea8ff; }
 [data-theme="light"] .snow-toggle { background: #fff; color: #3b82f6; border-color: #3b82f6; }
+
+/* Сугробы по углам экрана */
+.snowdrift {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 110px;
+  background: none;
+  pointer-events: none;
+  z-index: 9997;
+  overflow: hidden;
+  opacity: 1;
+}
+.snowdrift::before,
+.snowdrift::after {
+  content: '';
+  position: absolute;
+  bottom: -34px;
+  height: 125px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(ellipse at 50% 100%, #ffffff 0%, #eef6ff 65%, #dbeaff 100%);
+  border-top: 2px solid rgba(110, 168, 255, 0.45);
+  box-shadow: 0 -4px 18px rgba(110, 168, 255, 0.22);
+}
+.snowdrift::before {
+  left: -8vw;
+  width: 40vw;
+  transform: rotate(-3deg);
+}
+.snowdrift::after {
+  right: -8vw;
+  width: 36vw;
+  height: 108px;
+  transform: rotate(3deg);
+}
+[data-theme="light"] .snowdrift::before,
+[data-theme="light"] .snowdrift::after {
+  background: radial-gradient(ellipse at 50% 100%, #ffffff 0%, #f2f8ff 70%, #dcebff 100%);
+  border-top-color: #c9e0ff;
+}
+@media (max-width: 600px) {
+  .snowdrift { height: 75px; }
+  .snowdrift::before { width: 55vw; height: 90px; }
+  .snowdrift::after { width: 50vw; height: 80px; }
+}
