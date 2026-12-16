@@ -47,3 +47,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - Кнопка `❄️` (справа сверху) включает/выключает снежинки.
 - Состояние снега хранится в `localStorage` (`astrofolik-snow`).
 - Навигация в шапке исправлена: ссылки больше не слипаются.
+
+## ❄️ Сугробы и статьи
+- Сугробы снега по углам экрана (`.snowdrift::before/::after`), видны в обеих темах.
+- Новая статья: `src/pages/articles/newyear-shopping.astro` — новогодний шопинг без пустого кошелька.
