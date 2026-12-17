@@ -1,0 +1,101 @@
+:root {
+  --cyber-bg: #05060a;
+  --cyber-cyan: #00f0ff;
+  --cyber-magenta: #ff2bd6;
+  --cyber-lime: #b6ff00;
+}
+
+.cyber-robot, .cyber-tree { display: none; }
+
+html.cyber-mode body {
+  background: var(--cyber-bg);
+  color: #e6f7ff;
+}
+html.cyber-mode body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(0,240,255,.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,240,255,.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html.cyber-mode body::after {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 9994;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+html.cyber-mode main { position: relative; z-index: 1; }
+
+html.cyber-mode h1 {
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 8px var(--cyber-cyan), 0 0 22px var(--cyber-magenta);
+  animation: cyber-glitch 2.5s infinite;
+}
+@keyframes cyber-glitch {
+  0%,100% { transform: translate(0); }
+  10% { transform: translate(-2px,1px); }
+  20% { transform: translate(2px,-1px); }
+  30% { transform: translate(-1px,-1px); }
+  40% { transform: translate(1px,1px); }
+}
+
+html.cyber-mode .site-header {
+  border-bottom-color: var(--cyber-cyan);
+  box-shadow: 0 0 18px rgba(0,240,255,.35);
+}
+html.cyber-mode .main-nav a {
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 8px var(--cyber-cyan);
+}
+
+html.cyber-mode .garland .bulb {
+  background: var(--cyber-cyan);
+  box-shadow: 0 0 14px var(--cyber-cyan);
+}
+html.cyber-mode .garland .bulb:nth-child(2n) {
+  background: var(--cyber-magenta);
+  box-shadow: 0 0 14px var(--cyber-magenta);
+}
+html.cyber-mode .garland .bulb:nth-child(3n) {
+  background: var(--cyber-lime);
+  box-shadow: 0 0 14px var(--cyber-lime);
+}
+
+html.cyber-mode .xmas-tree-corner,
+html.cyber-mode .snowman,
+html.cyber-mode .santa-corner { display: none !important; }
+
+html.cyber-mode .cyber-robot,
+html.cyber-mode .cyber-tree { display: block; position: fixed; bottom: 90px; z-index: 9998; pointer-events: none; }
+html.cyber-mode .cyber-robot { right: 24px; width: 130px; }
+html.cyber-mode .cyber-tree { left: 24px; width: 140px; }
+
+html.cyber-mode .snowdrift::before,
+html.cyber-mode .snowdrift::after {
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,240,255,.55) 0%, rgba(255,43,214,.35) 60%, transparent 100%);
+  border-top-color: var(--cyber-cyan);
+  box-shadow: 0 -4px 22px rgba(0,240,255,.45);
+}
+
+.cyber-toggle {
+  position: fixed; top: 104px; right: 20px; z-index: 10000;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--md-sys-color-outline, #49454F);
+  background: var(--md-sys-color-surface-container, #211F26);
+  color: var(--md-sys-color-on-surface, #E6E0E9);
+  font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.cyber-toggle:hover { transform: scale(1.1); }
+html.cyber-mode .cyber-toggle {
+  border-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+  box-shadow: 0 0 16px var(--cyber-cyan);
+}
+@media (max-width: 600px) {
+  .cyber-toggle { top: 92px; right: 14px; width: 40px; height: 40px; font-size: 18px; }
+  html.cyber-mode .cyber-robot { width: 90px; right: 12px; bottom: 70px; }
+  html.cyber-mode .cyber-tree { width: 100px; left: 12px; bottom: 70px; }
+}
