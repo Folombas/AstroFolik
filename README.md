@@ -56,3 +56,8 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - В левом нижнем углу (над сугробом) добавлена новогодняя ёлка.
 - Изображение: `public/christmas-tree.svg` (Public Domain, OpenClipart).
 - Позиционирование: `.xmas-tree-corner` в `newyear.css`.
+
+## 🎅 Дед Мороз
+- В правом нижнем углу (левее снеговика) добавлен Дед Мороз.
+- Изображение: `public/santa.svg` — эмодзи 1F385 из OpenMoji (CC BY-SA 4.0, https://openmoji.org).
+- Позиционирование: `.santa-corner` в `newyear.css`.
