@@ -61,3 +61,9 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - В правом нижнем углу (левее снеговика) добавлен Дед Мороз.
 - Изображение: `public/santa.svg` — эмодзи 1F385 из OpenMoji (CC BY-SA 4.0, https://openmoji.org).
 - Позиционирование: `.santa-corner` в `newyear.css`.
+
+## ⚡ Кибер-техно Новый год
+- Кнопка `⚡` (справа сверху) включает кибер-режим: неоновая сетка, скан-линии, глитч заголовка, matrix-дождь.
+- В кибер-режиме обычные ёлка/снеговик/Дед Мороз скрываются, появляются неоновый робот (`cyber-robot.svg`) и пиксельная ёлка (`cyber-tree.svg`).
+- Гирлянда перекрашивается в cyan / magenta / lime.
+- Состояние хранится в `localStorage` (`astrofolik-cyber`).
