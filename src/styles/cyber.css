@@ -99,3 +99,15 @@ html.cyber-mode .cyber-toggle {
   html.cyber-mode .cyber-robot { width: 90px; right: 12px; bottom: 70px; }
   html.cyber-mode .cyber-tree { width: 100px; left: 12px; bottom: 70px; }
 }
+
+.cyber-articles {
+  display: none;
+  margin: 2rem auto;
+  max-width: 900px;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 9999;
+}
+html.cyber-mode .cyber-articles {
+  display: block;
+}
