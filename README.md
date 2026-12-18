@@ -78,3 +78,8 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - В кибер-режиме (кнопка ⚡) на главной появляется секция «Статьи по кибербезопасности» с карточками.
 - Статьи: `articles/cyber-hygiene` (пароли, 2FA, обновления) и `articles/social-engineering` (звонки из банка, фишинг, SIM-swap, дипфейки).
 - Секция `.cyber-articles` скрыта по умолчанию и показывается при `html.cyber-mode`.
+
+## 🐍 Python в браузере (Pyodide)
+- Страница `/python-calculator/` запускает Python-скрипт `public/python/compound.py` через Pyodide (WebAssembly).
+- Компонент `PythonCalculator.vue` загружает Pyodide с CDN и выполняет расчёт сложного процента.
+- Это добавляет Python в стек проекта и показывает, что GitHub Pages может исполнять Python-код на стороне клиента.
