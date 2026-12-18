@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PythonCalculator from '../../components/PythonCalculator.vue';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Python-калькулятор">
+  <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🐍 Python-калькулятор</h1>
+  <p class="text-[var(--text-muted)] mb-6">Сложный процент считается на Python прямо в браузере через Pyodide.</p>
+  <PythonCalculator client:load />
+  <a href={base} class="inline-block mt-6 text-[var(--primary-color)]">← На главную</a>
+</Layout>
