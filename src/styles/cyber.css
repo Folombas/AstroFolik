@@ -5,49 +5,63 @@
   --cyber-lime: #b6ff00;
 }
 
-.cyber-robot, .cyber-tree { display: none; }
+/* По умолчанию кибер-ассеты скрыты */
+.cyber-robot,
+.cyber-tree,
+.cyber-santa { display: none; }
 
+/* Фон и сетка */
 html.cyber-mode body {
   background: var(--cyber-bg);
   color: #e6f7ff;
 }
 html.cyber-mode body::before {
   content: '';
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image: linear-gradient(rgba(0,240,255,.08) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(0,240,255,.08) 1px, transparent 1px);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, .08) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 html.cyber-mode body::after {
   content: '';
-  position: fixed; inset: 0; pointer-events: none; z-index: 9994;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9994;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
   mix-blend-mode: overlay;
 }
 html.cyber-mode main { position: relative; z-index: 1; }
 
+/* Заголовок с глитчем */
 html.cyber-mode h1 {
   color: var(--cyber-cyan);
   text-shadow: 0 0 8px var(--cyber-cyan), 0 0 22px var(--cyber-magenta);
   animation: cyber-glitch 2.5s infinite;
 }
 @keyframes cyber-glitch {
-  0%,100% { transform: translate(0); }
-  10% { transform: translate(-2px,1px); }
-  20% { transform: translate(2px,-1px); }
-  30% { transform: translate(-1px,-1px); }
-  40% { transform: translate(1px,1px); }
+  0%, 100% { transform: translate(0); }
+  10% { transform: translate(-2px, 1px); }
+  20% { transform: translate(2px, -1px); }
+  30% { transform: translate(-1px, -1px); }
+  40% { transform: translate(1px, 1px); }
 }
 
+/* Шапка */
 html.cyber-mode .site-header {
   border-bottom-color: var(--cyber-cyan);
-  box-shadow: 0 0 18px rgba(0,240,255,.35);
+  box-shadow: 0 0 18px rgba(0, 240, 255, .35);
 }
 html.cyber-mode .main-nav a {
   color: var(--cyber-cyan);
   text-shadow: 0 0 8px var(--cyber-cyan);
 }
 
+/* Гирлянда */
 html.cyber-mode .garland .bulb {
   background: var(--cyber-cyan);
   box-shadow: 0 0 14px var(--cyber-cyan);
@@ -61,59 +75,22 @@ html.cyber-mode .garland .bulb:nth-child(3n) {
   box-shadow: 0 0 14px var(--cyber-lime);
 }
 
+/* Прячем классические новогодние фигуры в кибер-режиме */
 html.cyber-mode .xmas-tree-corner,
 html.cyber-mode .snowman,
 html.cyber-mode .santa-corner { display: none !important; }
 
+/* Кибер-фигуры */
 html.cyber-mode .cyber-robot,
-html.cyber-mode .cyber-tree { display: block; position: fixed; bottom: 90px; z-index: 9998; pointer-events: none; }
+html.cyber-mode .cyber-tree {
+  display: block;
+  position: fixed;
+  bottom: 90px;
+  z-index: 9998;
+  pointer-events: none;
+}
 html.cyber-mode .cyber-robot { right: 24px; width: 130px; }
 html.cyber-mode .cyber-tree { left: 24px; width: 140px; }
-
-html.cyber-mode .snowdrift::before,
-html.cyber-mode .snowdrift::after {
-  background: radial-gradient(ellipse at 50% 100%, rgba(0,240,255,.55) 0%, rgba(255,43,214,.35) 60%, transparent 100%);
-  border-top-color: var(--cyber-cyan);
-  box-shadow: 0 -4px 22px rgba(0,240,255,.45);
-}
-
-.cyber-toggle {
-  position: fixed; top: 104px; right: 20px; z-index: 10000;
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 2px solid var(--md-sys-color-outline, #49454F);
-  background: var(--md-sys-color-surface-container, #211F26);
-  color: var(--md-sys-color-on-surface, #E6E0E9);
-  font-size: 20px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,.3);
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-.cyber-toggle:hover { transform: scale(1.1); }
-html.cyber-mode .cyber-toggle {
-  border-color: var(--cyber-cyan);
-  color: var(--cyber-cyan);
-  box-shadow: 0 0 16px var(--cyber-cyan);
-}
-@media (max-width: 600px) {
-  .cyber-toggle { top: 92px; right: 14px; width: 40px; height: 40px; font-size: 18px; }
-  html.cyber-mode .cyber-robot { width: 90px; right: 12px; bottom: 70px; }
-  html.cyber-mode .cyber-tree { width: 100px; left: 12px; bottom: 70px; }
-}
-
-
-html.cyber-mode 
-
-
-html.cyber-mode 
-
-@keyframes cyber-glow {
-  from { box-shadow: 0 0 20px rgba(0,240,255,.5), inset 0 0 20px rgba(255,43,214,.1); }
-  to   { box-shadow: 0 0 40px rgba(0,240,255,.9), 0 0 60px rgba(255,43,214,.4), inset 0 0 30px rgba(255,43,214,.25); }
-}
-
-.cyber-santa {
-  display: none;
-}
 html.cyber-mode .cyber-santa {
   display: block;
   position: fixed;
@@ -123,22 +100,54 @@ html.cyber-mode .cyber-santa {
   height: auto;
   z-index: 9998;
   pointer-events: none;
-  filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.65));
-}
-@media (max-width: 600px) {
-  html.cyber-mode .cyber-santa { width: 80px; top: 72px; left: 12px; }
+  filter: drop-shadow(0 0 14px rgba(0, 240, 255, .65));
 }
 
-/* Встроенная секция на главной (видна только в кибер-режиме) */
+/* Сугробы */
+html.cyber-mode .snowdrift::before,
+html.cyber-mode .snowdrift::after {
+  background: radial-gradient(ellipse at 50% 100%, rgba(0, 240, 255, .55) 0%, rgba(255, 43, 214, .35) 60%, transparent 100%);
+  border-top-color: var(--cyber-cyan);
+  box-shadow: 0 -4px 22px rgba(0, 240, 255, .45);
+}
+
+/* Кнопка кибер-режима */
+.cyber-toggle {
+  position: fixed;
+  top: 104px;
+  right: 20px;
+  z-index: 10000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--md-sys-color-outline, #49454F);
+  background: var(--md-sys-color-surface-container, #211F26);
+  color: var(--md-sys-color-on-surface, #E6E0E9);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.cyber-toggle:hover { transform: scale(1.1); }
+html.cyber-mode .cyber-toggle {
+  border-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+  box-shadow: 0 0 16px var(--cyber-cyan);
+}
+
+/* Секция кибер-статей на главной (только в кибер-режиме) */
 .cyber-articles {
   display: none;
   margin: 2rem auto;
   max-width: 900px;
   padding: 1.5rem;
-  border: 2px solid #00f0ff;
+  border: 2px solid var(--cyber-cyan);
   border-radius: 20px;
-  background: rgba(5, 6, 10, 0.85);
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), inset 0 0 20px rgba(255, 43, 214, 0.1);
+  background: rgba(5, 6, 10, .85);
+  box-shadow: 0 0 30px rgba(0, 240, 255, .5), inset 0 0 20px rgba(255, 43, 214, .1);
   animation: cyber-glow 2s infinite alternate;
 }
 html.cyber-mode .cyber-articles { display: block; }
@@ -148,24 +157,26 @@ html.cyber-mode .cyber-articles { display: block; }
   margin: 2rem auto;
   max-width: 900px;
   padding: 1.5rem;
-  border: 2px solid #00f0ff;
+  border: 2px solid var(--cyber-cyan);
   border-radius: 20px;
-  background: rgba(5, 6, 10, 0.85);
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), inset 0 0 20px rgba(255, 43, 214, 0.1);
+  background: rgba(5, 6, 10, .85);
+  box-shadow: 0 0 30px rgba(0, 240, 255, .5), inset 0 0 20px rgba(255, 43, 214, .1);
   animation: cyber-glow 2s infinite alternate;
 }
+
 @keyframes cyber-glow {
-  from { box-shadow: 0 0 20px rgba(0,240,255,.5), inset 0 0 20px rgba(255,43,214,.1); }
-  to   { box-shadow: 0 0 40px rgba(0,240,255,.9), 0 0 60px rgba(255,43,214,.4), inset 0 0 30px rgba(255,43,214,.25); }
-}
-@media (max-width: 600px) {
-  .cyber-articles, .cyber-articles-static { padding: 1rem; margin: 1.5rem auto; }
+  from { box-shadow: 0 0 20px rgba(0, 240, 255, .5), inset 0 0 20px rgba(255, 43, 214, .1); }
+  to   { box-shadow: 0 0 40px rgba(0, 240, 255, .9), 0 0 60px rgba(255, 43, 214, .4), inset 0 0 30px rgba(255, 43, 214, .25); }
 }
 
-/* Отступ снизу, чтобы фиксированные ёлка/снеговик/Дед не перекрывали контент */
-main, .content {
-  padding-bottom: 140px;
-}
+/* Нижний отступ, чтобы фиксированные фигуры не перекрывали контент */
+main, .content { padding-bottom: 140px; }
+
 @media (max-width: 600px) {
+  .cyber-toggle { top: 92px; right: 14px; width: 40px; height: 40px; font-size: 18px; }
+  html.cyber-mode .cyber-robot { width: 90px; right: 12px; bottom: 70px; }
+  html.cyber-mode .cyber-tree { width: 100px; left: 12px; bottom: 70px; }
+  html.cyber-mode .cyber-santa { width: 80px; top: 72px; left: 12px; }
+  .cyber-articles, .cyber-articles-static { padding: 1rem; margin: 1.5rem auto; }
   main, .content { padding-bottom: 110px; }
 }
