@@ -4,10 +4,21 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 ---
 <Layout title="Долги и кредиты">
   <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🏦 Долги и кредиты</h1>
-  <p class="text-[var(--text-muted)] mb-6">Сколько на самом деле стоит «всего 25% годовых».</p>
-  <div class="p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] mb-6">
-    <p class="mb-2">Раздел в процессе переноса. Полная версия:</p>
-    <a href="https://folombas.github.io/FinFocus/loans.html" class="text-[var(--primary-color)] underline">Открыть старую версию →</a>
-  </div>
+  <p class="text-[var(--text-muted)] mb-8">Сколько на самом деле стоит «всего 25% годовых» и как не увязнуть.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Реальная стоимость кредита</h2>
+  <p class="mb-4">Кредит под 25% годовых — это не «четверть», а больше трети переплаты за год при равномерном погашении. Всегда смотрите на ПСК (полную стоимость кредита) — она указана в договоре в рамке справа вверху.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Правило: кредит только на необходимое</h2>
+  <p class="mb-4">Брать в долг стоит только на то, что нельзя отложить: лечение, срочный ремонт, образование. На телефоны, отпуск и подарки — нет. Если не хватает на желание, лучше подождать и накопить.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Что делать, если долги уже есть</h2>
+  <ul class="list-disc pl-6 mb-4 space-y-2">
+    <li>Выпишите все долги: сумма, процент, минимальный платёж.</li>
+    <li>Гасите сначала самый дорогой по процентам долг.</li>
+    <li>Позвоните в банк и обсудите реструктуризацию.</li>
+    <li>Не берите новые кредиты, чтобы закрыть старые.</li>
+  </ul>
+
   <a href={base} class="text-[var(--primary-color)]">← На главную</a>
 </Layout>
