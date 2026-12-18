@@ -22,5 +22,13 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
             <p class="text-[var(--text-muted)] mb-4">Как не разориться в декабрьском ажиотаже скидок и подарков.</p>
             <div class="text-sm text-[var(--text-muted)] font-mono">15.12.2026 • Alex Folombas</div>
         </a>
-    </div>
+            <a href={`${base}articles/cyber-hygiene/`} class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--primary-color)] transition">
+            <h2 class="text-xl font-bold text-[var(--primary-color)] mb-2">🛡️ Кибергигиена</h2>
+            <p class="text-sm text-[var(--text-muted)]">Пароли, 2FA и обновления — базовые правила защиты.</p>
+        </a>
+        <a href={`${base}articles/social-engineering/`} class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--primary-color)] transition">
+            <h2 class="text-xl font-bold text-[var(--primary-color)] mb-2">🎭 Социальная инженерия</h2>
+            <p class="text-sm text-[var(--text-muted)]">Как мошенники играют на доверии и как им противостоять.</p>
+        </a>
+</div>
 </Layout>
