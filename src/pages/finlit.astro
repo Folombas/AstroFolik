@@ -4,10 +4,21 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 ---
 <Layout title="Финграмотность">
   <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🎓 Финграмотность</h1>
-  <p class="text-[var(--text-muted)] mb-6">Инфляция, подушка безопасности и главные ошибки — простыми словами.</p>
-  <div class="p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] mb-6">
-    <p class="mb-2">Раздел в процессе переноса на Astro. Полная версия пока доступна на старом сайте:</p>
-    <a href="https://folombas.github.io/FinFocus/finlit.html" class="text-[var(--primary-color)] underline">Открыть старую версию →</a>
-  </div>
+  <p class="text-[var(--text-muted)] mb-8">Базовые понятия, без которых деньги утекают сквозь пальцы.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Что такое инфляция</h2>
+  <p class="mb-4">Инфляция — это обесценивание денег. Если цены растут на 8% в год, а деньги лежат «под подушкой», через год на ту же сумму вы купите меньше. Поэтому накопления должны хотя бы защищаться от инфляции — например, через вклад или накопительный счёт.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Подушка безопасности</h2>
+  <p class="mb-4">Это резерв на 3–6 месяцев расходов. Хранится в ликвидном виде — на накопительном счёте или карте, чтобы деньги были доступны в любой момент. Подушка спасает от кредитов при потере работы или внезапной крупной трате.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Главные ошибки</h2>
+  <ul class="list-disc pl-6 mb-4 space-y-2">
+    <li>Жить «от зарплаты до зарплаты» без учёта расходов.</li>
+    <li>Брать кредит на желания, а не на необходимость.</li>
+    <li>Не иметь подушки безопасности.</li>
+    <li>Инвестировать последние деньги без базовых знаний.</li>
+  </ul>
+
   <a href={base} class="text-[var(--primary-color)]">← На главную</a>
 </Layout>
