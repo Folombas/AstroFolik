@@ -41,7 +41,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <NewYear />
 <Header transition:persist />
     <main class="container" transition:animate="slide">
-        <slot />
+        <ScrollTop client:load />
+    <slot />
     </main>
     <Footer transition:persist />
 <script src={`${base}newyear.js`} defer></script>
