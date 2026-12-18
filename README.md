@@ -67,3 +67,9 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - В кибер-режиме обычные ёлка/снеговик/Дед Мороз скрываются, появляются неоновый робот (`cyber-robot.svg`) и пиксельная ёлка (`cyber-tree.svg`).
 - Гирлянда перекрашивается в cyan / magenta / lime.
 - Состояние хранится в `localStorage` (`astrofolik-cyber`).
+
+## 🎨 Tailwind CSS v4
+- Токены M3 (цвета, шрифты, радиусы) вынесены в `@theme` в `src/styles/global.css`.
+- Компоненты `Card`, `Button`, `Hero`, `Header` переписаны на Tailwind-утилиты.
+- Подключены плагины `@tailwindcss/typography` и `@tailwindcss/forms`.
+- Статьи используют класс `prose` для типографики.
