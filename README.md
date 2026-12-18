@@ -73,3 +73,8 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - Компоненты `Card`, `Button`, `Hero`, `Header` переписаны на Tailwind-утилиты.
 - Подключены плагины `@tailwindcss/typography` и `@tailwindcss/forms`.
 - Статьи используют класс `prose` для типографики.
+
+## ⚡ Кибер-режим: статьи
+- В кибер-режиме (кнопка ⚡) на главной появляется секция «Статьи по кибербезопасности» с карточками.
+- Статьи: `articles/cyber-hygiene` (пароли, 2FA, обновления) и `articles/social-engineering` (звонки из банка, фишинг, SIM-swap, дипфейки).
+- Секция `.cyber-articles` скрыта по умолчанию и показывается при `html.cyber-mode`.
