@@ -1,0 +1,18 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline';
+  class?: string;
+}
+const { href, variant = 'primary', class: className = '' } = Astro.props;
+const base = 'inline-flex items-center justify-center px-6 py-3 rounded-full font-bold transition';
+const styles = {
+  primary: 'bg-[var(--primary-color)] text-[var(--primary-text)] hover:opacity-90',
+  outline: 'border border-[var(--border-color)] text-[var(--text-color)] hover:border-[var(--primary-color)]',
+};
+---
+{href ? (
+  <a href={href} class={`${base} ${styles[variant]} ${className}`}><slot /></a>
+) : (
+  <button class={`${base} ${styles[variant]} ${className}`}><slot /></button>
+)}
