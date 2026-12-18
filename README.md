@@ -83,3 +83,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - Страница `/python-calculator/` запускает Python-скрипт `public/python/compound.py` через Pyodide (WebAssembly).
 - Компонент `PythonCalculator.vue` загружает Pyodide с CDN и выполняет расчёт сложного процента.
 - Это добавляет Python в стек проекта и показывает, что GitHub Pages может исполнять Python-код на стороне клиента.
+
+## 📈 Визуализация и контент
+- Python-калькулятор теперь строит график роста накоплений по годам (Chart.js).
+- Разделы `finlit`, `loans`, `health`, `vyhod` наполнены реальным контентом: инфляция, подушка, стоимость кредитов, план выхода из ямы.
