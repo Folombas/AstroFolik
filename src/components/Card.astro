@@ -1,15 +1,18 @@
 ---
 interface Props {
-    title: string;
-    description: string;
-    href: string;
-    icon: string;
+  title: string;
+  description: string;
+  href: string;
+  icon: string;
 }
 const { title, description, href, icon } = Astro.props;
 ---
-
-<a href={href} class="spring-card block bg-[var(--surface-color)] border border-[var(--border-color)] rounded-2xl p-6 no-underline text-[var(--text-color)]">
-    <div class="text-3xl mb-3">{icon}</div>
-    <h2 class="text-xl font-bold text-[var(--primary-color)] mb-2">{title}</h2>
-    <p class="text-[var(--text-muted)] text-sm leading-relaxed m-0">{description}</p>
+<a
+  href={href}
+  class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] transition
+         hover:border-[var(--primary-color)] hover:-translate-y-2 hover:shadow-[0_12px_24px_rgba(0,0,0,0.15)]"
+>
+  <div class="text-3xl mb-3">{icon}</div>
+  <h2 class="text-xl font-bold text-[var(--primary-color)] mb-2">{title}</h2>
+  <p class="text-sm text-[var(--text-muted)] leading-relaxed">{description}</p>
 </a>
