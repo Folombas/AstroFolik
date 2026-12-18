@@ -161,3 +161,11 @@ html.cyber-mode .cyber-articles { display: block; }
 @media (max-width: 600px) {
   .cyber-articles, .cyber-articles-static { padding: 1rem; margin: 1.5rem auto; }
 }
+
+/* Отступ снизу, чтобы фиксированные ёлка/снеговик/Дед не перекрывали контент */
+main, .content {
+  padding-bottom: 140px;
+}
+@media (max-width: 600px) {
+  main, .content { padding-bottom: 110px; }
+}
