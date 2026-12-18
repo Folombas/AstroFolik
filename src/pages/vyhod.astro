@@ -4,10 +4,16 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 ---
 <Layout title="Выход из ямы">
   <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🕳️ Выход из ямы</h1>
-  <p class="text-[var(--text-muted)] mb-6">План на 30 дней: как выбраться, если деньги кончаются раньше месяца.</p>
-  <div class="p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] mb-6">
-    <p class="mb-2">Раздел в процессе переноса. Полная версия:</p>
-    <a href="https://folombas.github.io/FinFocus/vyhod.html" class="text-[var(--primary-color)] underline">Открыть старую версию →</a>
-  </div>
+  <p class="text-[var(--text-muted)] mb-8">План на 30 дней, если деньги кончаются раньше месяца.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">День 1–7: учёт</h2>
+  <p class="mb-4">Записывайте все траты. Без этого невозможно понять, куда уходят деньги. Используйте заметки в телефоне.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">День 8–14: сокращение</h2>
+  <p class="mb-4">Откажитесь от одной-двух необязательных трат: доставки, подписок, кофе с собой. Освободившиеся деньги отложите.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">День 15–30: подушка</h2>
+  <p class="mb-4">Начните откладывать 5–10% дохода. Даже 500 рублей в неделю — это уже 2000 рублей в месяц, которые станут основой подушки безопасности.</p>
+
   <a href={base} class="text-[var(--primary-color)]">← На главную</a>
 </Layout>

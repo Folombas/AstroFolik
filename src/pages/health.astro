@@ -4,10 +4,16 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 ---
 <Layout title="Здоровье и деньги">
   <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🩺 Деньги и здоровье</h1>
-  <p class="text-[var(--text-muted)] mb-6">Стресс, сон и прогулки: почему здоровье экономит деньги.</p>
-  <div class="p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] mb-6">
-    <p class="mb-2">Раздел в процессе переноса. Полная версия:</p>
-    <a href="https://folombas.github.io/FinFocus/health.html" class="text-[var(--primary-color)] underline">Открыть старую версию →</a>
-  </div>
+  <p class="text-[var(--text-muted)] mb-8">Почему здоровье — это тоже статья бюджета.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Хронический стресс дорого обходится</h2>
+  <p class="mb-4">Стресс из-за денег часто приводит к бессоннице, перееданию и снижению иммунитета. Лечение обходится дороже, чем профилактика. Планирование бюджета — это не только про деньги, но и про спокойствие.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Сон и прогулки бесплатны</h2>
+  <p class="mb-4">Сон 7–8 часов и прогулка на свежем воздухе — бесплатные способы улучшить самочувствие и снизить риск заболеваний. Это лучшая инвестиция в здоровье, доступная каждому.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Домашняя еда vs доставка</h2>
+  <p class="mb-4">Домашняя еда не только дешевле доставки, но и полезнее: вы контролируете состав. Заказывать еду каждый день — дорого и вредно.</p>
+
   <a href={base} class="text-[var(--primary-color)]">← На главную</a>
 </Layout>
