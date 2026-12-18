@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/newyear.css';
 import '../styles/cyber.css'; 
 import Header from '../components/Header.astro';
+import CyberArticles from '../components/CyberArticles.astro';
 import NewYear from '../components/NewYear.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
@@ -44,7 +45,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <ScrollTop client:load />
     <slot />
     </main>
-    <Footer transition:persist />
+    <CyberArticles />
+<Footer transition:persist />
 <script src={`${base}newyear.js`} defer></script>
 <script src={`${base}cyber.js`} defer></script>
 </body>
