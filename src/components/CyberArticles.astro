@@ -1,16 +1,18 @@
 ---
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
-<section class="cyber-articles">
-  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">📰 Статьи по кибербезопасности</h2>
-  <div class="grid gap-6 md:grid-cols-2">
-    <a href={`${base}articles/cyber-hygiene/`} class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--primary-color)] transition">
-      <h3 class="text-xl font-bold text-[var(--primary-color)] mb-2">🛡️ Кибергигиена</h3>
-      <p class="text-sm text-[var(--text-muted)]">Пароли, двухфакторка и обновления — базовые правила защиты.</p>
-    </a>
-    <a href={`${base}articles/social-engineering/`} class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--primary-color)] transition">
-      <h3 class="text-xl font-bold text-[var(--primary-color)] mb-2">🎭 Социальная инженерия</h3>
-      <p class="text-sm text-[var(--text-muted)]">Как мошенники играют на доверии и как им противостоять.</p>
-    </a>
+<section class="cyber-articles" aria-label="Статьи по кибербезопасности">
+  <div class="cyber-articles__box">
+    <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">📰 Статьи по кибербезопасности</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      <a href={`${base}articles/cyber-hygiene/`} class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--primary-color)] transition">
+        <h3 class="text-xl font-bold text-[var(--primary-color)] mb-2">🛡️ Кибергигиена</h3>
+        <p class="text-sm text-[var(--text-muted)]">Пароли, двухфакторка и обновления — базовые правила защиты.</p>
+      </a>
+      <a href={`${base}articles/social-engineering/`} class="block p-6 rounded-2xl bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--primary-color)] transition">
+        <h3 class="text-xl font-bold text-[var(--primary-color)] mb-2">🎭 Социальная инженерия</h3>
+        <p class="text-sm text-[var(--text-muted)]">Как мошенники играют на доверии и как им противостоять.</p>
+      </a>
+    </div>
   </div>
 </section>
