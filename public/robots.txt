@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://folombas.github.io/AstroFolik/sitemap.xml
