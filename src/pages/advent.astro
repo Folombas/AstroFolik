@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Адвент-календарь">
+  <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🎄 Адвент-календарь FinFocus</h1>
+  <p class="text-[var(--text-muted)] mb-6">31 день — 31 финансовый совет.</p>
+  <div id="advent-grid" class="grid grid-cols-7 gap-2 max-w-2xl"></div>
+  <div id="advent-modal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50 p-4">
+    <div class="bg-[var(--surface-color)] rounded-2xl p-6 max-w-md w-full relative">
+      <button id="advent-close" class="absolute top-2 right-4 text-xl">✕</button>
+      <div id="advent-day" class="text-sm text-[var(--primary-color)] mb-2"></div>
+      <p id="advent-text" class="text-lg"></p>
+    </div>
+  </div>
+  <a href={base} class="inline-block mt-6 text-[var(--primary-color)]">← На главную</a>
+  <script src={`${base}advent.js`}></script>
+</Layout>
