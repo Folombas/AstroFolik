@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { glossary } from '../data/glossary.js';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const sorted = glossary.slice().sort((a, b) => a.term.localeCompare(b.term, 'ru'));
+---
+<Layout title="Глоссарий">
+  <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">📚 Глоссарий FinFocus</h1>
+  <p class="text-[var(--text-muted)] mb-6">Нажмите на термин — перейдёте к материалу, где он разобран подробнее.</p>
+  <input id="glossary-filter" type="search" placeholder="Найти термин..." class="w-full max-w-md mb-6 px-4 py-2 rounded-xl border border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--text-color)]" />
+  <ul id="glossary-list" class="flex flex-col gap-3">
+    {sorted.map((item) => (
+      <li data-search={(item.term + ' ' + item.description).toLowerCase()} class="p-4 rounded-xl bg-[var(--surface-color)] border border-[var(--border-color)]">
+        <a href={`${base}${item.url}`} class="text-lg font-bold text-[var(--primary-color)] underline decoration-dotted underline-offset-2 hover:decoration-solid">
+          {item.term}
+        </a>
+        <span class="text-[var(--text-muted)]"> — {item.description}</span>
+      </li>
+    ))}
+  </ul>
+  <a href={base} class="inline-block mt-8 text-[var(--primary-color)]">← На главную</a>
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('glossary-filter');
+      const items = document.querySelectorAll('#glossary-list li');
+      if (!input) return;
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        items.forEach((li) => {
+          li.style.display = li.dataset.search.includes(q) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Layout>
