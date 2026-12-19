@@ -107,3 +107,10 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - Переключатели ❄️ и ⚡ получили `aria-label` и `aria-pressed`, Escape закрывает кибер-оверлей.
 - На `/python-calculator/` выводится предупреждение о размере Pyodide и о состоянии сети.
 - Проверка после сборки: `npm run build && npm run audit:a11y`.
+
+## 📚 Глоссарий и автолинковка
+- `src/data/glossary.js` — словарь терминов: `term`, `url`, `description`.
+- `src/pages/glossary.astro` — страница глоссария с живым фильтром.
+- `public/autolinks.js` — находит первое вхождение термина в тексте и оборачивает в `<a class="autolink">` со ссылкой на нужную страницу. Работает в `main`/`article`, исключает `a`, заголовки, `code`, `pre`, `script`, `style`, кнопки, поля и `.no-autolink`. Не создаёт ссылку на текущую страницу и не дублирует существующие.
+- Термины передаются в браузер через `window.__GLOSSARY__` (`define:vars` в `Layout.astro`), base берётся из `document.body.dataset.base`.
+- Ссылка на глоссарий добавлена в Header и Footer.
