@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Велосипед vs Авто">
+  <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🚲 Велосипед выгоднее автомобиля</h1>
+  <p class="text-[var(--text-muted)] mb-8">Не просто экономия, а философия сбережения природы.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Автомобиль: иллюзия комфорта</h2>
+  <p class="mb-4">Выхлопные газы, пыль от шин, пробки и захламлённые дворы. В машине четыре места, но обычно едет один человек — это нерентабельно и расточительно по отношению к планете.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Велосипед: бесплатный фитнес и чистое будущее</h2>
+  <p class="mb-4">Велосипед не производит выхлопов, улучшает здоровье и экономит деньги на бензине, страховке и ТО. Крутишь педали — бесплатный фитнес, не нужен абонемент в зал.</p>
+
+  <h2 class="text-2xl font-bold text-[var(--primary-color)] mb-4">Сближение и радость общения</h2>
+  <p class="mb-4">Кататься с друзьями на природе или в парке — отличная тема для общения, которая сближает сильнее, чем совместное стояние в пробках.</p>
+
+  <a href={base} class="text-[var(--primary-color)]">← На главную</a>
+</Layout>
