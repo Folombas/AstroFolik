@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Новогодний стол и подарки без разорения">
+  <article class="max-w-3xl mx-auto prose prose-invert">
+    <a href={`${base}articles/`} class="text-[var(--primary-color)] no-underline text-sm hover:underline">← Все статьи</a>
+    <h1 class="text-4xl font-black mt-4 mb-2">🎄 Новогодний стол и подарки без разорения</h1>
+    <div class="text-sm text-[var(--text-muted)] font-mono mb-8">18.12.2026 • FinFocus</div>
+
+    <p class="mb-4">Декабрь — самый опасный месяц для кошелька. Заранее определите общую сумму на Новый год и разделите её на три части: стол, подарки, развлечения.</p>
+
+    <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">1. Стол: вкусно, но по списку</h2>
+    <p class="mb-4">Меню из 15 блюд — путь к разорению. Ограничьтесь 5–6 позициями. Сравнивайте цену за килограмм, используйте сезонные продукты и готовьте дома.</p>
+
+    <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">2. Подарки: главное — внимание</h2>
+    <p class="mb-4">Необязательно дарить дорогие вещи. Составьте список людей и лимит на каждого. Покупайте заранее на распродажах, но только нужное.</p>
+
+    <h2 class="text-2xl font-bold text-[var(--primary-color)] mt-8 mb-4">3. Три конверта</h2>
+    <p class="mb-4">Стол — 40%, подарки — 40%, развлечения — 20%. Так вы войдёте в январь с деньгами, а не с кредиткой.</p>
+  </article>
+</Layout>
