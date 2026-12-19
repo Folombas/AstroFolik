@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Офлайн-режим">
+  <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">📡 Вы офлайн</h1>
+  <p class="mb-4">Нет подключения к интернету. Проверьте соединение и попробуйте снова.</p>
+  <a href={base} class="text-[var(--primary-color)]">← На главную</a>
+</Layout>

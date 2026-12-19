@@ -48,6 +48,11 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <Footer transition:persist />
 <script src={`${base}newyear.js`} defer></script>
 <script src={`${base}cyber.js`} defer></script>
+<script is:inline>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/AstroFolik/sw.js');
+  }
+</script>
 </body>
 </html>
 
