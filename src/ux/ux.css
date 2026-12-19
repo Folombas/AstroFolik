@@ -1,0 +1,73 @@
+/* UX-слой AstroFolik: доступность, мобильные, печать. Только аддитивные правила. */
+
+/* Украшения не перехватывают клики и не мешают скринридеру. */
+.snowdrift, .xmas-tree-corner, .santa-corner,
+.cyber-robot-corner, .cyber-tree-corner, .cyber-santa-corner {
+  pointer-events: none;
+}
+
+/* На узких экранах фиксированные углы перекрывают контент — убираем. */
+@media (max-width: 768px) {
+  .xmas-tree-corner, .santa-corner, .snowdrift,
+  .cyber-robot-corner, .cyber-tree-corner, .cyber-santa-corner { display: none !important; }
+  main { padding-bottom: 96px; }
+}
+
+/* Уважаем системную настройку «меньше движения». */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .snowdrift, .garland, .matrix-rain, .scan-lines { display: none !important; }
+}
+
+/* Ручной выключатель украшений: класс ставит кнопка «🚫 Декор». */
+html.no-decor .snowdrift,
+html.no-decor .xmas-tree-corner,
+html.no-decor .santa-corner,
+html.no-decor .garland,
+html.no-decor .cyber-robot-corner,
+html.no-decor .cyber-tree-corner,
+html.no-decor .cyber-santa-corner,
+html.no-decor .matrix-rain,
+html.no-decor .scan-lines { display: none !important; }
+
+/* Якоря не прячутся под липкой шапкой. */
+:where(h1, h2, h3, h4)[id] { scroll-margin-top: 96px; }
+
+/* Видимый фокус для клавиатуры. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip-link. */
+.ff-skip {
+  position: fixed; top: -70px; left: 16px; z-index: 1000;
+  padding: 11px 18px; border-radius: 999px;
+  background: #111; color: #fff; font-weight: 700; text-decoration: none;
+  transition: top .2s ease;
+}
+.ff-skip:focus { top: 12px; }
+
+/* Панель UX-кнопок не наезжает на шапку. */
+.ff-ux-bar {
+  position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 900; display: flex; gap: 8px;
+}
+.ff-ux-bar button {
+  border: 1px solid rgba(150,150,170,.35); border-radius: 999px;
+  padding: 9px 13px; background: rgba(20,20,28,.86); color: #fff;
+  font: 700 13px/1 system-ui, sans-serif; cursor: pointer;
+}
+
+@media print {
+  .snowdrift, .xmas-tree-corner, .santa-corner, .garland,
+  .cyber-robot-corner, .cyber-tree-corner, .cyber-santa-corner,
+  .matrix-rain, .scan-lines, .ff-ux-bar, .ff-skip { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
