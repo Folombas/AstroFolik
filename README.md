@@ -114,3 +114,9 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - `public/autolinks.js` — находит первое вхождение термина в тексте и оборачивает в `<a class="autolink">` со ссылкой на нужную страницу. Работает в `main`/`article`, исключает `a`, заголовки, `code`, `pre`, `script`, `style`, кнопки, поля и `.no-autolink`. Не создаёт ссылку на текущую страницу и не дублирует существующие.
 - Термины передаются в браузер через `window.__GLOSSARY__` (`define:vars` в `Layout.astro`), base берётся из `document.body.dataset.base`.
 - Ссылка на глоссарий добавлена в Header и Footer.
+
+## 🧩 Новые технологии
+- **Svelte** — компонент `InflationCalculator.svelte` с реактивными полями и графиком.
+- **D3.js** — линейный график покупательной способности денег по годам.
+- Страница `/inflation/` — калькулятор инфляции.
+- **Автолинковка** теперь грузит `public/glossary.json` через `fetch` (надёжнее, чем `define:vars`).
