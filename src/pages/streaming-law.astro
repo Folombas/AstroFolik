@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<Layout title="Стриминг и закон">
+  <h1 class="text-4xl font-black text-[var(--primary-color)] mb-4">🎥 Стриминг и закон</h1>
+  <p class="mb-4">Как начать стримить в России и не нарушить закон: возрастные маркировки, авторские права на музыку, реклама и налоги.</p>
+  <p class="mb-4">Перед запуском канала проверьте правила платформы и требования законодательства. Не используйте чужой контент без разрешения.</p>
+  <a href={base} class="text-[var(--primary-color)]">← На главную</a>
+</Layout>
