@@ -30,16 +30,24 @@
     return nodes;
   }
 
-  function run() {
-    const glossary = window.__GLOSSARY__;
-    if (!Array.isArray(glossary) || !glossary.length) return;
+  async function run() {
     if (location.pathname.includes('/glossary')) return;
-
     const base = getBase();
+    let glossary;
+    try {
+      const res = await fetch(base + 'glossary.json', { cache: 'no-store' });
+      glossary = await res.json();
+    } catch (e) {
+      console.warn('autolinks: glossary.json не загружен', e);
+      return;
+    }
+    if (!Array.isArray(glossary) || !glossary.length) return;
+
     const sorted = glossary.slice().sort((a, b) => b.term.length - a.term.length);
     const used = new Set();
     let added = 0;
     const maxLinks = 25;
+    const root = document.querySelector('main') || document.body;
 
     for (const item of sorted) {
       if (added >= maxLinks) break;
@@ -57,7 +65,6 @@
       }
 
       const re = makeRegex(item.term);
-      const root = document.querySelector('main') || document.body;
       const nodes = collectTextNodes(root);
       for (const node of nodes) {
         const text = node.nodeValue;
@@ -89,7 +96,7 @@
   }
 
   function safeRun() {
-    try { run(); } catch (e) { console.warn('autolinks error', e); }
+    run().catch((e) => console.warn('autolinks error', e));
   }
 
   window.addEventListener('DOMContentLoaded', safeRun);
