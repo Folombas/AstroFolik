@@ -62,3 +62,15 @@ blockquote {
 
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";
+
+/* Автоматические внутренние ссылки */
+.autolink {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+.autolink:hover {
+  text-decoration-style: solid;
+}

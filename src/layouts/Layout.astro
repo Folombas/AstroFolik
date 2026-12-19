@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/newyear.css';
 import '../styles/cyber.css'; 
 import Header from '../components/Header.astro';
+import { glossary } from '../data/glossary.js';
 import ScrollTop from '../components/ScrollTop.vue';
 import NewYear from '../components/NewYear.astro';
 import Footer from '../components/Footer.astro';
@@ -37,8 +38,9 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         document.documentElement.setAttribute('data-theme', savedTheme || (systemDark ? 'dark' : 'light'));
     </script>
 <link rel="manifest" href={`${base}manifest.webmanifest`}>
+<script define:vars={{ glossary }}>window.__GLOSSARY__ = glossary;</script>
 </head>
-<body>
+<body data-base={base}>
     <NewYear />
 <Header transition:persist />
     <main class="container" transition:animate="slide">
@@ -53,6 +55,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     navigator.serviceWorker.register('/AstroFolik/sw.js');
   }
 </script>
+<script src={`${base}autolinks.js`} defer></script>
 </body>
 </html>
 

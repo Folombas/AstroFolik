@@ -8,6 +8,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
       <a href={base} class="text-[var(--text-color)] font-medium hover:text-[var(--primary-color)] transition-colors">Главная</a>
       <a href={`${base}articles/`} class="text-[var(--text-color)] font-medium hover:text-[var(--primary-color)] transition-colors">Статьи</a>
+      <a href={`${base}glossary/`} class="text-[var(--text-color)] font-medium hover:text-[var(--primary-color)] transition-colors">Глоссарий</a>
       <a href={`${base}simulator/`} class="text-[var(--text-color)] font-medium hover:text-[var(--primary-color)] transition-colors">Тренажёр</a>
       <a href={`${base}about/`} class="text-[var(--text-color)] font-medium hover:text-[var(--primary-color)] transition-colors">О проекте</a>
     </nav>
